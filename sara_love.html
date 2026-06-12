@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه چیز مهم ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Vazirmatn', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  transition: background 0.6s ease;
+}
+
+/* 💖 قلب‌های پس‌زمینه */
+.hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 22px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* 💗 انفجار قلبی */
+.big-heart {
+  position: fixed;
+  font-size: 22px;
+  z-index: 9999;
+  animation: growHeart 1.2s ease-in-out forwards;
+  pointer-events: none;
+  color: #ff0000;
+  text-shadow: 0 0 12px rgba(255,0,0,0.6);
+}
+
+@keyframes growHeart {
+  0% { transform: scale(0.5); opacity: 1; }
+  70% { transform: scale(4.5); opacity: 1; }
+  100% { transform: scale(6.5); opacity: 0; }
+}
+
+/* 🌈 انفجار قلب‌ها */
+.purple-heart {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* 📦 صفحات */
+.page { display: none; }
+.active { display: block; }
+
+/* 📦 کارت */
+.card {
+  width: min(90vw, 380px);
+  height: min(60vh, 280px);
+  background: rgba(255,255,255,0.95);
+  border-radius: 25px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  padding: 25px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ✍️ متن */
+.text {
+  font-size: clamp(16px, 4.5vw, 20px);
+  line-height: 1.9;
+  margin: 0;
+  min-height: 70px;
+}
+
+/* 🔘 دکمه‌ها */
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  margin-top: 18px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  background: #e91e63;
+  color: white;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* 🌙 تم عاشقانه */
+body.love-theme {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #ff2e63);
+}
+
+body.love-theme .card {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+}
+
+body.love-theme button {
+  background: #ff2e63;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- صفحه 1 -->
+<div class="page active" id="page1">
+  <div class="card">
+    <p class="text" id="t1"></p>
+    <button onclick="nextPage(1)">چی؟ 🤔</button>
+  </div>
+</div>
+
+<!-- صفحه 2 -->
+<div class="page" id="page2">
+  <div class="card">
+    <p class="text" id="t2"></p>
+    <button onclick="nextPage(2)">چی میخوای بگی؟ 💬</button>
+  </div>
+</div>
+
+<!-- صفحه 3 -->
+<div class="page" id="page3">
+  <div class="card">
+    <p class="text" id="t3"></p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yes()">😍❤️ آره، خوشحال میشم</button>
+      <button id="noBtn" onclick="no()">نه نمیخوام 🧟‍♂️</button>
+    </div>
+  </div>
+</div>
+
+<!-- صفحه 4 -->
+<div class="page" id="page4">
+  <div class="card">
+    <p class="text" id="t4"></p>
+
+    <p style="margin-top:15px; font-size:14px; opacity:0.85; line-height:1.6;">
+      💌 از طرف پسری که خیلی براش مهمی ❤️✨
+    </p>
+  </div>
+</div>
+
+<script>
+
+/* 💖 قلب پس‌زمینه */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  heart.innerText = ["❤️","💖","💕","💗","💘"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (16 + Math.random() * 22) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 200);
+
+/* ✍️ تایپ */
+function typeText(id, text, speed = 45) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      el.innerHTML += text[i++];
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+/* ➡️ صفحات */
+function nextPage(current) {
+  document.getElementById("page" + current).classList.remove("active");
+  document.getElementById("page" + (current + 1)).classList.add("active");
+
+  if (current === 1) {
+    typeText("t2",
+      "تو یه دختر خیلی خاصی هستی ✨💖\nمنم ترجیحم اینه متفاوت باشم 🙂\nبرای همین یه چیزی میخوام بهت بگم 💬"
+    );
+  }
+
+  if (current === 2) {
+    typeText("t3", "میشه به یه کافه کوتاه دعوتت کنم؟ ☕❤️✨");
+  }
+}
+
+/* 💥 انفجار */
+function stagedHeartExplosion() {
+  const btn = document.getElementById("yesBtn");
+  const rect = btn.getBoundingClientRect();
+
+  const bigHeart = document.createElement("div");
+  bigHeart.classList.add("big-heart");
+  bigHeart.innerText = "💗";
+
+  bigHeart.style.left = rect.left + rect.width / 2 + "px";
+  bigHeart.style.top = rect.top + "px";
+
+  document.body.appendChild(bigHeart);
+
+  setTimeout(() => {
+    bigHeart.remove();
+
+    const emojis = ["💙","💚","💛","🩵","🧡","💜","🤍","💖","💝","💘"];
+
+    for (let i = 0; i < 45; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("purple-heart");
+
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+      heart.style.left = rect.left + rect.width / 2 + "px";
+      heart.style.top = rect.top + "px";
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 120 + Math.random() * 350;
+
+      const x = Math.cos(angle) * distance + "px";
+      const y = Math.sin(angle) * distance + "px";
+
+      heart.animate([
+        { transform: "translate(0,0)", opacity: 1 },
+        { transform: `translate(${x}, ${y})`, opacity: 0 }
+      ], {
+        duration: 2500,
+        easing: "ease-out"
+      });
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2500);
+    }
+  }, 1200);
+
+  // ⏳ رفتن به صفحه 4 (تأخیر نرم‌تر)
+  setTimeout(() => {
+    document.getElementById("page3").classList.remove("active");
+    document.getElementById("page4").classList.add("active");
+
+    typeText("t4", "هماهنگی‌ها رو تو یه تماس تلفنی انجام میدیم 📞✨");
+  }, 3200);
+}
+
+/* ❤️ آره */
+function yes() {
+  document.getElementById("t3").innerHTML = "💖 خیلی خوشحال شدم 😊✨";
+  document.body.classList.add("love-theme");
+  stagedHeartExplosion();
+}
+
+/* 🧟‍♂️ نه */
+let noStep = 0;
+
+const noTexts = [
+  "نه نمیخوام 🧟‍♂️",
+  "نه نگو بهم 🥺",
+  "بیا بریم خوش میگذره 🙃☕",
+  "اذیتم نکن دیگه 🥺❤️"
+];
+
+function no() {
+  const btn = document.getElementById("noBtn");
+
+  if (noStep < noTexts.length - 1) noStep++;
+
+  btn.innerText = noTexts[noStep];
+
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+}
+
+/* شروع */
+typeText("t1", "سارا ❤️ راستش یه چیزی میخوام بهت بگم...");
+
+</script>
+
+</body>
+</html>
